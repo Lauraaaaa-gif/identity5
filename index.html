@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第五人格 | 8連排皮膚展示館</title>
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--primary-gold);
+            margin-bottom: 30px;
+        }
+
+        /* --- 核心：一行 8 張的設定 --- */
+        .skin-grid {
+            display: grid;
+            /* grid-template-columns 設定 8 個等寬的欄位 */
+            grid-template-columns: repeat(8, 1fr); 
+            gap: 10px; /* 圖片之間的間距 */
+            width: 100%;
+            max-width: 1600px; /* 視窗很大時的總寬度限制 */
+            margin: 0 auto;
+        }
+
+        /* 響應式：如果螢幕太小（如手機），自動變成一行 2 或 4 張，否則圖片會看不見 */
+        @media (max-width: 1200px) { .skin-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 600px) { .skin-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .skin-card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skin-card:hover {
+            border-color: var(--primary-gold);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .skin-image {
+            width: 100%;
+            aspect-ratio: 2 / 3; /* 強制圖片比例一致 */
+            object-fit: cover;
+            display: block;
+        }
+
+        .skin-info {
+            padding: 8px;
+            font-size: 12px;
